@@ -1,0 +1,30 @@
+AgriKeep | 5–10 minute narrated demo
+
+Before recording
+- Start XAMPP MySQL and Apache so you can show agrikeep_db in phpMyAdmin.
+- Import AgriKeep.postman_collection.json into Postman. Keep the collection baseUrl at http://localhost:3000/api/v1.
+- Prepare the files src/farms/farms.controller.ts, src/farms/farm-record.service.ts, and src/farms/farm.entity.ts in VS Code.
+- Use demo data and keep .env closed. If the API is already running, use that terminal to stop and restart it. Only one process should listen on port 3000.
+
+0:00–1:00  Start the backend
+Run npm run start:dev and show NestJS starting successfully. Briefly introduce the AgriKeep problem and intended users.
+
+1:00–2:00  Register and log in
+Send Register farm owner and then Log in under Authentication and access. Explain that the login response contains a JWT. The request saves it as accessToken in Postman.
+
+2:00–4:00  Demonstrate a full CRUD sequence
+Under farms, send Create, Read, and Update. Show the changed location after the update. Under Delete demo records and test logout, send only Delete farms and Verify deleted farm. Explain why the responses are 204 and 404. Leave the demo owner in place for the database view.
+
+4:00–5:30  Trace one real request through the code
+For POST /api/v1/farms, show the controller accepting and validating the body, then sending the signed-in owner and DTO to FarmRecordService. Show the repository saving a Farm entity to the farms table. Explain how the saved entity becomes the 201 response.
+
+5:30–6:15  Verify the protected route
+Send Reject request without token from Authentication and access. Show the 401 status and explain why the request is rejected.
+
+6:15–7:15  Show the database
+Open http://localhost/phpmyadmin, select agrikeep_db, and browse farms. Show that the deleted farm ID is absent. Send Create again in Postman and refresh the table to show the new demo row with its new ID.
+
+After recording
+- Take representative Postman screenshots of the 201 farm creation and 401 missing-token responses for the documentation appendix.
+- Upload the narrated clip to a shareable location. Test its link in an incognito window.
+- Open the project PDF in a PDF viewer that supports forms. Enter the shareable video link on the cover page, save it, then reopen it to verify the field.
